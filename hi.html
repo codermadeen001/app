@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<H1 id="text">HI</H1>
+<form action="" id="form">
+    <h2>upload image</h2>
+    <input type="text" id="car">
+    <input type="file" name="" id="img" accept="image/^">
+    <button type="submit">Upload</button>
+</form>
+</body>
+<script src="baseurl.js"></script>
+<script>
+
+
+
+document.getElementById("form").addEventListener("submit", async function upload(event) {
+  event.preventDefault();
+
+  try {
+    const formData = new FormData();
+    formData.append("img", document.getElementById("img").files[0]);
+    formData.append("car", document.getElementById("car").value);
+
+    const response = await fetch(`${base_url}testing/`, {
+      method: "POST",
+      body: formData,
+       headers: {
+                        'Content-Type': 'application/json'
+                    },
+      // Don't set Content-Type manually, browser sets it as multipart/form-data
+    });
+
+    const responseData = await response.json();
+    if (responseData.success) {
+      document.getElementById("text").textContent = responseData.data;
+    } else {
+      console.log(responseData.message);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+});
+
+
+
+
+
+
+
+/*
+    document.getElementById("form").addEventListener("submit", async function upload(event) {
+        event.preventDefault()
+
+
+
+ try {
+
+
+    const data={
+        img:document.getElementById("img").files[0],
+        car:document.getElementById('car').value
+    }
+
+    console.log(data);
+    
+           //  const response=await fetch(`${base_url}testing/`)
+           const response=await fetch(`${base_url}testing/`,{
+                method:"POST",
+                body:JSON.stringify(data),
+                 headers: {
+                        'Content-Type': 'application/json'
+                    },
+            })
+            const responseData=await response.json()
+            if(responseData.success){
+                document.getElementById("text").textContent=responseData.data
+               // alert(responseData.message)
+            }else{
+                console.log(responseData.message)
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    //}//hello()
+
+
+
+
+
+
+
+
+    })
+
+    */
+</script>
+</html>
